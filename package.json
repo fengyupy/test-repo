@@ -1,0 +1,30 @@
+{
+  "name": "version-management-platform",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.26.2",
+  "scripts": {
+    "build": "pnpm --filter @version-platform/contracts build && pnpm --filter @version-platform/api build && pnpm --filter @version-platform/web build",
+    "dev": "pnpm --parallel --filter @version-platform/api --filter @version-platform/web dev",
+    "test": "pnpm --recursive test",
+    "test:integration": "pnpm --filter @version-platform/api test:integration",
+    "test:e2e": "pnpm --filter @version-platform/web test:e2e",
+    "typecheck": "pnpm --filter @version-platform/contracts build && pnpm --recursive typecheck",
+    "format:check": "prettier --check 'apps/**/*.{ts,tsx,css,json}' 'packages/**/*.{ts,json}' '*.{json,yaml}'"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@embedded-postgres/linux-x64",
+      "@swc/core",
+      "argon2",
+      "esbuild"
+    ]
+  }
+}

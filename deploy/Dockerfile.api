@@ -1,0 +1,19 @@
+FROM node:22-alpine AS build
+RUN apk add --no-cache python3 make g++ && corepack enable
+WORKDIR /workspace
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+COPY packages/contracts ./packages/contracts
+COPY apps/api ./apps/api
+RUN pnpm install --frozen-lockfile
+RUN pnpm --filter @version-platform/contracts build && pnpm --filter @version-platform/api build
+RUN pnpm deploy --filter @version-platform/api --prod --legacy /prod/api
+
+FROM node:22-alpine
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=build /prod/api ./
+COPY apps/api/dist ./dist
+COPY apps/api/src/database/migrations ./dist/database/migrations
+USER node
+EXPOSE 3000
+CMD ["node", "dist/main.js"]
