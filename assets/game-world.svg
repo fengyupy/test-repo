@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#050914"/>
+      <stop offset=".46" stop-color="#111b35"/>
+      <stop offset="1" stop-color="#071421"/>
+    </linearGradient>
+    <radialGradient id="nebula">
+      <stop stop-color="#447b8d" stop-opacity=".5"/>
+      <stop offset=".48" stop-color="#293f68" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#11182c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violet">
+      <stop stop-color="#685780" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#20213d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planet" cx="35%" cy="28%" r="72%">
+      <stop stop-color="#9fc4c7"/>
+      <stop offset=".28" stop-color="#557f8c"/>
+      <stop offset=".62" stop-color="#243e57"/>
+      <stop offset=".86" stop-color="#101b32"/>
+      <stop offset="1" stop-color="#060b19"/>
+    </radialGradient>
+    <linearGradient id="planetShade" x1="0" y1="0" x2="1" y2=".6">
+      <stop stop-color="#c1f4e9" stop-opacity=".16"/>
+      <stop offset=".5" stop-color="#2b4e66" stop-opacity="0"/>
+      <stop offset="1" stop-color="#020510" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="mountainBack" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#203446"/>
+      <stop offset="1" stop-color="#0b1322"/>
+    </linearGradient>
+    <linearGradient id="mountainFront" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#101e2c"/>
+      <stop offset="1" stop-color="#040810"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#78aeb6" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#78aeb6" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#78aeb6" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+    <clipPath id="planetClip"><circle cx="1345" cy="255" r="189"/></clipPath>
+    <pattern id="stars" width="260" height="210" patternUnits="userSpaceOnUse">
+      <g fill="#d7f4f1">
+        <circle cx="28" cy="43" r="1" opacity=".6"/>
+        <circle cx="122" cy="81" r=".65" opacity=".4"/>
+        <circle cx="209" cy="25" r=".8" opacity=".55"/>
+        <circle cx="187" cy="166" r="1.1" opacity=".35"/>
+        <circle cx="63" cy="182" r=".6" opacity=".45"/>
+      </g>
+    </pattern>
+  </defs>
+
+  <path fill="url(#sky)" d="M0 0h1920v1080H0z"/>
+  <ellipse cx="760" cy="250" rx="880" ry="600" fill="url(#nebula)" transform="rotate(-16 760 250)"/>
+  <ellipse cx="220" cy="280" rx="570" ry="430" fill="url(#violet)"/>
+  <path fill="url(#stars)" d="M0 0h1920v800H0z"/>
+
+  <g fill="#d8ffff">
+    <circle cx="935" cy="131" r="1.7" opacity=".75"/>
+    <circle cx="1118" cy="74" r="1.2" opacity=".65"/>
+    <circle cx="1537" cy="120" r="1.6" opacity=".55"/>
+    <circle cx="685" cy="292" r="1.2" opacity=".55"/>
+    <circle cx="1735" cy="335" r="1.4" opacity=".65"/>
+    <circle cx="427" cy="126" r="1.1" opacity=".6"/>
+  </g>
+  <g stroke="#b5f7ec" stroke-width="1" opacity=".6">
+    <path d="M920 131h30m-15-15v30"/>
+    <path d="M1526 120h22m-11-11v22"/>
+  </g>
+
+  <circle cx="1345" cy="255" r="218" fill="none" stroke="#85d7d2" stroke-opacity=".09" stroke-width="30" filter="url(#soft)"/>
+  <circle cx="1345" cy="255" r="190" fill="#7ad4ce" opacity=".12" filter="url(#glow)"/>
+  <circle cx="1345" cy="255" r="189" fill="url(#planet)"/>
+  <g clip-path="url(#planetClip)" fill="none">
+    <path d="M1120 173c150 54 310 24 463-50M1110 238c160 58 331 30 480-31M1125 321c152 34 304 19 441-30M1166 381c136 15 253 4 354-22" stroke="#b9e0da" stroke-opacity=".08" stroke-width="18"/>
+    <path d="M1195 90c42 78 38 202-13 325M1284 60c23 113 12 249-28 380M1434 65c-14 112-3 251 40 350" stroke="#071222" stroke-opacity=".16" stroke-width="24"/>
+    <ellipse cx="1300" cy="185" rx="98" ry="28" stroke="#d5f5ef" stroke-opacity=".07" stroke-width="8" transform="rotate(-12 1300 185)"/>
+    <path fill="url(#planetShade)" d="M1140 50h420v420h-420z"/>
+  </g>
+  <ellipse cx="1345" cy="267" rx="317" ry="79" fill="none" stroke="#9acbc9" stroke-opacity=".2" stroke-width="2" transform="rotate(-14 1345 267)"/>
+  <path d="M1038 333c118 35 378 6 569-96" fill="none" stroke="#d1f4e9" stroke-opacity=".2" stroke-width="3"/>
+
+  <path d="m0 641 118-66 87 24 118-126 71 76 84-34 104 86 115-93 91 45 78-101 72 74 90-27 119 103 93-58 91 76 114-31 115 95 120-52 100 64v424H0Z" fill="url(#mountainBack)" opacity=".72"/>
+  <path d="m0 759 121-86 72 23 92-92 63 46 85-104 80 124 61-36 103 67 115-111 77 43 104-117 67 91 53-28 119 145 87-64 65 28 96-115 87 89 67-26 113 124 95-45 69 54v216H0Z" fill="url(#mountainFront)"/>
+  <path d="m348 650 85-104 80 124-45-25-29-63-34 66Z M897 632l76-116 67 91-40-23-25-39-30 65Z M1382 683l96-115 87 89-54-29-29-31-41 58Z" fill="#7895a0" opacity=".11"/>
+  <ellipse cx="970" cy="729" rx="900" ry="75" fill="url(#mist)" filter="url(#soft)"/>
+  <path d="M0 900c301-89 543-34 759 7 256 49 421-80 696-38 185 28 328 65 465 55v156H0Z" fill="#050a12"/>
+
+  <g opacity=".55">
+    <path d="M107 664h3v131h-3z" fill="#6dc8c1" opacity=".35" filter="url(#glow)"/>
+    <path d="M107 664h3v131h-3z" fill="#b5fff4"/>
+    <circle cx="108.5" cy="660" r="4" fill="#b5fff4"/>
+    <path d="M1700 667h2v103h-2z" fill="#8de8e1" opacity=".7"/>
+    <circle cx="1701" cy="665" r="3" fill="#c4fff6"/>
+  </g>
+
+  <path d="M0 0h1920v1080H0z" fill="none" stroke="#02050c" stroke-opacity=".5" stroke-width="80"/>
+</svg>
